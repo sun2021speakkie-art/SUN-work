@@ -3,90 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#100b1d">
+  <meta name="theme-color" content="#0b0a10">
   <meta name="description" content="Smart Room dashboard for ESP32 temperature, humidity and room light monitoring.">
-  <title>WEMMBU BASE | Smart Room</title>
+  <title>BASE CONTROL | Smart Room</title>
   <style>
-    :root{color-scheme:dark;--bg:#080d18;--panel:#111c2d;--panel2:#0d1726;--line:#26364d;--muted:#91a2bb;--text:#eef5ff;--cyan:#68d7ee;--green:#43d6a0;--red:#ff7474;--shadow:0 24px 70px #0006}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% -5%,#16324b 0,transparent 38%),radial-gradient(ellipse at 95% 15%,#192849 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-    .shell{width:min(1120px,100% - 36px);margin:0 auto;padding:30px 0 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#173b50,#17233d);border:1px solid #34516b;color:var(--cyan);font-size:23px}.brand h1{font-size:17px;letter-spacing:.12em;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;background:#101a2a}.dot{width:8px;height:8px;border-radius:50%;background:#8392a8}.pill.live .dot{background:var(--green);box-shadow:0 0 12px var(--green)}.pill.demo .dot{background:#f4bd60}
-    .btn{border:1px solid #34506b;background:#17283c;color:var(--text);padding:9px 13px;border-radius:11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.btn:hover{background:#203750}.btn.primary{background:#126b71;border-color:#238f96}.btn:disabled{opacity:.5;cursor:not-allowed}
-    .intro{margin:24px 0 22px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:800}.intro h2{font-size:clamp(28px,5vw,42px);letter-spacing:-.045em;margin:7px 0 5px}.intro p{margin:0;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#142136,#0e1828);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;min-width:0}.metric{grid-column:span 3}.metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#1a3043;color:var(--cyan);font-size:17px}.metric-value{font-size:34px;font-weight:750;letter-spacing:-.05em;margin:15px 0 0}.metric-unit{font-size:15px;color:var(--muted);font-weight:500}.metric-foot{color:var(--muted);font-size:11px;margin-top:3px}
-    .wide{grid-column:span 7}.side{grid-column:span 5}.card-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.card-title h3{font-size:15px;margin:0}.card-title span{font-size:11px;color:var(--muted)}
-    .device-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #26364d}.device-row:first-of-type{border-top:0;padding-top:0}.device-info{display:flex;align-items:center;gap:12px}.device-icon{width:39px;height:39px;border-radius:12px;background:#1a2b40;display:grid;place-items:center;font-size:18px}.device-info strong{display:block;font-size:13px}.device-info small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.switch{appearance:none;width:52px;height:29px;border-radius:99px;background:#34445b;border:1px solid #52627a;position:relative;cursor:pointer;transition:.2s;flex:none}.switch:before{content:"";position:absolute;width:21px;height:21px;left:3px;top:3px;border-radius:50%;background:#eef5ff;transition:.2s;box-shadow:0 2px 6px #0006}.switch:checked{background:#147c64;border-color:#31bd88}.switch:checked:before{transform:translateX(23px)}.switch:disabled{opacity:.45;cursor:not-allowed}.switch:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #83c5ff;outline-offset:3px}
-    .status-list{display:grid;gap:13px}.status-item{display:flex;justify-content:space-between;gap:12px;font-size:12px}.status-item span:first-child{color:var(--muted)}.status-value{font-weight:700;text-align:right}.status-good{color:var(--green)}.status-wait{color:#f4bd60}
-    .auth{display:flex;gap:8px;margin-top:14px}.auth input{min-width:0;flex:1;background:#091321;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font:inherit;font-size:12px}.notice{min-height:20px;margin-top:12px;color:var(--muted);font-size:11px}.notice.error{color:#ff9b9b}.notice.good{color:var(--green)}
-    .bottom{margin-top:17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#74869f;font-size:11px}.hidden{display:none!important}
-
-    .room-card{grid-column:span 12;overflow:hidden;position:relative;background:linear-gradient(120deg,#13243a,#0b1422);min-height:280px}
-    .room-stage{height:235px;position:relative;display:grid;place-items:center;perspective:900px;overflow:hidden;border-radius:15px;background:radial-gradient(ellipse at 50% 75%,#1b3b55 0,transparent 58%),linear-gradient(180deg,#0b1422,#101e30)}
-    .room{width:min(520px,86%);height:185px;position:relative;transform:rotateX(8deg);border:1px solid #486078;border-radius:8px;background:linear-gradient(145deg,#263d53,#182b40);box-shadow:0 24px 55px #0008,inset 0 0 0 8px #0a1727}
-    .room:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#54718b55 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#54718b44 50%,transparent 50.2%);opacity:.55}
-    .room-window{position:absolute;left:9%;top:16%;width:22%;height:38%;border:5px solid #718da6;border-radius:4px;background:linear-gradient(135deg,#163c57,#4a7c99);box-shadow:inset 0 0 20px #7cdfff55}
-    .room-window:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #9ab3c8}
-    .room-lamp{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:56px;height:20px;border-radius:50%;background:#9bb4c7;box-shadow:0 0 0 5px #9bb4c722}
-    .room-lamp:after{content:"";position:absolute;left:50%;top:14px;transform:translateX(-50%);width:2px;height:19px;background:#90a9bd}
-    .room-glow{position:absolute;inset:22% 9% 4%;border-radius:50%;background:radial-gradient(ellipse,#ffe9a655 0,transparent 68%);opacity:0;transition:opacity .35s,filter .35s;filter:blur(7px);pointer-events:none}
-    .room-strip{position:absolute;left:8%;right:8%;bottom:12%;height:5px;border-radius:9px;background:#60778b;box-shadow:0 0 0 transparent;transition:.35s}
-    .room-strip.on{background:#b9f5ff;box-shadow:0 0 9px 3px #8beaff,0 0 32px 10px #54cfff88}
-    .room-light-on .room-glow{opacity:1}
-    .room-light-on .room-lamp{background:#e9fbff;box-shadow:0 0 14px 6px #8beaff,0 0 45px 15px #54cfff66}
-    .room-floor-label{position:absolute;bottom:9px;left:14px;color:#a9bed0;font-size:10px;letter-spacing:.16em}
-    .room-readout{position:absolute;right:14px;bottom:9px;color:#b6d9e9;font-size:10px;letter-spacing:.12em}
-    @media(max-width:760px){.room-card{grid-column:span 12}.room-stage{height:210px}.room{height:160px}}
-\n    @media(max-width:760px){.metric{grid-column:span 6}.wide,.side{grid-column:span 12}.topbar{align-items:flex-start}.top-actions{max-width:55%}}
-    @media(max-width:440px){.shell{width:min(100% - 24px,1120px);padding-top:18px}.metric{padding:15px}.metric-value{font-size:29px}.card{padding:17px}.topbar{gap:8px}.brand h1{font-size:14px}.pill{font-size:10px;padding:7px 9px}}
-
-    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap');
-    :root{color-scheme:dark;--bg:#0b0712;--panel:#1a1028;--panel2:#120b1e;--line:#493264;--muted:#b8a8c9;--text:#fff7e8;--cyan:#c69cff;--green:#d7b65d;--red:#ff7474;--shadow:0 22px 70px #0009}
-    body{background:radial-gradient(ellipse at 18% -5%,#48266c 0,transparent 38%),radial-gradient(ellipse at 95% 15%,#352044 0,transparent 32%),linear-gradient(180deg,#0b0712,#130b1d 60%,#090610);font-family:'Rajdhani',ui-sans-serif,system-ui,sans-serif}
-    .shell{max-width:1180px}
-    .logo{border-radius:7px;background:linear-gradient(145deg,#60378a,#241336);border:2px solid #d7b65d;color:#f4d98b;font-size:23px;box-shadow:0 0 22px #9b63d455}
-    .brand h1,.intro h2,.card-title h3{font-family:'Press Start 2P','Rajdhani',sans-serif}
-    .brand h1{font-size:12px;line-height:1.8;letter-spacing:.04em;color:#f2d68b}
-    .brand p{letter-spacing:.14em}
-    .pill{border-radius:7px;background:#1b1128;border-color:#5b3a76}
-    .pill.live .dot{background:#e4c66d;box-shadow:0 0 12px #e4c66d}
-    .btn{border-radius:6px;background:#2b1940;border:1px solid #76529a;box-shadow:inset 0 -3px #120a1c}
-    .btn:hover{background:#3b2455}
-    .btn.primary{background:#60418a;border-color:#b58ae2}
-    .intro{padding:20px 22px;border:1px solid #53376c;border-left:5px solid #d7b65d;background:linear-gradient(100deg,#241432dd,#130c20dd);box-shadow:0 12px 35px #0005}
-    .eyebrow{color:#e3c56e;letter-spacing:.24em}
-    .intro h2{font-size:clamp(18px,3vw,28px);line-height:1.65;letter-spacing:0;color:#f4d98b;text-shadow:0 3px #5a3672}
-    .intro p{font-size:18px}
-    .card{border-radius:8px;background:linear-gradient(145deg,#241632,#130d20);border:1px solid #52376a;box-shadow:0 14px 38px #0007,inset 0 1px #ffffff0b}
-    .metric-icon,.device-icon{border-radius:5px;background:#39234e;color:#f0d58a;border:1px solid #654782}
-    .metric-value{color:#fff1d0}
-    .card-title h3{font-size:10px;line-height:1.8;letter-spacing:0;color:#f0d58a}
-    .device-row{border-top-color:#49315d}
-    .switch{border-radius:5px;background:#38264a;border:1px solid #785b8f}
-    .switch:before{border-radius:3px;background:#e8d9f5}
-    .switch:checked{background:#8761ad;border-color:#d7b65d}
-    .switch:checked:before{background:#ffe7a1}
-    .status-good{color:#e6ca75}
-    .status-wait{color:#c5a1e8}
-    .auth input{background:#100a19;border-color:#52376a;border-radius:6px}
-    .room-card{background:linear-gradient(120deg,#241632,#100a19)}
-    .room-stage{background:radial-gradient(ellipse at 50% 78%,#593778 0,transparent 58%),linear-gradient(180deg,#10091a,#21122e);border:1px solid #49315d;border-radius:7px}
-    .room{border:2px solid #a47bc1;border-radius:3px;background:linear-gradient(145deg,#4b3260,#251735);box-shadow:0 24px 55px #0009,inset 0 0 0 8px #160d20}
-    .room-window{border-color:#b99bdb;background:linear-gradient(135deg,#38224f,#9a6fc1);box-shadow:inset 0 0 20px #d7b65d55}
-    .room-lamp{border-radius:3px;background:#9a7bb6}
-    .room-glow{background:radial-gradient(ellipse,#e3c56e77 0,transparent 68%)}
-    .room-strip{border-radius:0;background:#80659a}
-    .room-strip.on{background:#f2d47c;box-shadow:0 0 9px 3px #f2d47c,0 0 32px 10px #c28bff88}
-    .room-light-on .room-lamp{background:#ffe9a8;box-shadow:0 0 14px 6px #f2d47c,0 0 45px 15px #a86be866}
-    .room-floor-label,.room-readout{color:#e2c9f2}
-    .bottom{color:#9b85ae}
-    @media(max-width:760px){.brand h1{font-size:10px}.intro{padding:16px}}
-
-  </style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#0b0a10;--line:#2b2736;--muted:#9892a5;--text:#f2eff7;--violet:#a78bfa;--gold:#d6b66f;--green:#8cc9a8;--shadow:0 18px 60px #0007}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 0%,#241b37 0,transparent 32%),radial-gradient(ellipse at 0% 42%,#1b1428 0,transparent 28%),var(--bg);color:var(--text);font:14px/1.55 Manrope,system-ui,sans-serif}
+.shell{width:min(1240px,calc(100% - 56px));margin:0 auto;padding:30px 0 44px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:42px;height:42px;display:grid;place-items:center;border:1px solid #6b558e;background:linear-gradient(145deg,#302441,#17131f);color:var(--gold);font-size:18px;border-radius:11px;box-shadow:0 5px 24px #8b5cf633}
+.brand h1{font-size:13px;letter-spacing:.16em;margin:0;font-weight:800}.brand p{font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.13em;margin:4px 0 0}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.08em;background:#121019}.dot{width:7px;height:7px;border-radius:50%;background:#777}.pill.live .dot{background:var(--green);box-shadow:0 0 10px var(--green)}.pill.demo .dot{background:var(--gold)}
+.btn{border:1px solid #4a3b60;background:#211a2c;color:var(--text);padding:9px 13px;border-radius:8px;font:600 11px Manrope;cursor:pointer;transition:.18s}.btn:hover{border-color:var(--violet);background:#2a2139}.btn.primary{background:#7252a8;border-color:#9b7ac9}.btn:disabled{opacity:.5;cursor:not-allowed}
+.intro{margin:32px 0 20px}.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}.intro h2{font-size:clamp(25px,4vw,38px);letter-spacing:-.055em;line-height:1.15;margin:10px 0 8px;font-weight:800}.intro p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#171520,#111019);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:19px;min-width:0}
+.metric{grid-column:span 3}.metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.1em}.metric-icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#292236;color:var(--gold);font-size:15px}.metric-value{font-size:31px;font-weight:700;letter-spacing:-.06em;margin:14px 0 0;font-variant-numeric:tabular-nums}.metric-unit{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}.metric-foot{color:#817b8d;font-size:10px;margin-top:3px}
+.wide{grid-column:span 7}.side{grid-column:span 5}.card-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.card-title h3{font-size:12px;margin:0;font-weight:700;letter-spacing:.015em}.card-title span{font:9px 'DM Mono',monospace;color:var(--muted);letter-spacing:.1em}
+.device-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #292532}.device-row:first-of-type{border-top:0;padding-top:0}.device-info{display:flex;align-items:center;gap:11px}.device-icon{width:36px;height:36px;border-radius:9px;background:#282235;display:grid;place-items:center;color:var(--gold);font-size:16px}.device-info strong{display:block;font-size:12px}.device-info small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.switch{appearance:none;width:45px;height:25px;border-radius:99px;background:#393443;border:1px solid #514b5d;position:relative;cursor:pointer;transition:.2s;flex:none}.switch:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;border-radius:50%;background:#d9d4e1;transition:.2s;box-shadow:0 2px 5px #0006}.switch:checked{background:#7656a8;border-color:#aa8bd2}.switch:checked:before{transform:translateX(20px);background:#fff}.switch:disabled{opacity:.4;cursor:not-allowed}.switch:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.status-list{display:grid;gap:12px}.status-item{display:flex;justify-content:space-between;gap:12px;font-size:11px}.status-item span:first-child{color:var(--muted)}.status-value{font:500 10px 'DM Mono',monospace;letter-spacing:.05em;text-align:right}.status-good{color:var(--green)}.status-wait{color:var(--gold)}
+.auth{display:flex;gap:8px;margin-top:15px}.auth input{min-width:0;flex:1;background:#0c0b11;border:1px solid var(--line);border-radius:7px;padding:10px 11px;color:var(--text);font:11px Manrope}.notice{min-height:18px;margin-top:12px;color:var(--muted);font-size:10px}.notice.error{color:#ef9b9f}.notice.good{color:var(--green)}
+.bottom{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#777183;font:9px 'DM Mono',monospace;letter-spacing:.08em}
+.room-card{grid-column:span 12;overflow:hidden;position:relative;background:linear-gradient(120deg,#191522,#100e16);padding:19px}.room-stage{height:252px;position:relative;display:grid;place-items:center;perspective:900px;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse at 50% 82%,#48345c 0,transparent 54%),linear-gradient(180deg,#100e17,#171321);border:1px solid #30283b}
+.room-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,#ffffff08 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,#ffffff08 50%,transparent 50.1%);background-size:52px 52px;opacity:.5}
+.room{width:min(540px,82%);height:175px;position:relative;transform:rotateX(7deg);border:1px solid #68547d;border-radius:5px;background:linear-gradient(145deg,#40334e,#211b2c);box-shadow:0 24px 55px #0009,inset 0 0 0 7px #17131e}.room:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#c4a8e222 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#c4a8e222 50%,transparent 50.2%);background-size:44px 44px;opacity:.5}
+.room-window{position:absolute;left:9%;top:16%;width:21%;height:38%;border:4px solid #79648d;border-radius:3px;background:linear-gradient(135deg,#29213a,#735b91);box-shadow:inset 0 0 22px #c7a8f055}.room-window:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #b6a0cc}
+.room-lamp{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:46px;height:12px;border-radius:3px;background:#806c93;box-shadow:0 0 0 4px #a78bfa12}.room-lamp:after{content:"";position:absolute;left:50%;top:10px;transform:translateX(-50%);width:2px;height:18px;background:#8f7ba4}
+.room-glow{position:absolute;inset:22% 9% 4%;border-radius:50%;background:radial-gradient(ellipse,#e1c27c66 0,transparent 68%);opacity:0;transition:opacity .35s;filter:blur(9px);pointer-events:none}.room-strip{position:absolute;left:8%;right:8%;bottom:12%;height:4px;border-radius:9px;background:#645570;transition:.35s}.room-strip.on{background:#e3c57c;box-shadow:0 0 9px 3px #e3c57c,0 0 32px 10px #a78bfa66}
+.room-light-on .room-glow{opacity:1}.room-light-on .room-lamp{background:#f1d99e;box-shadow:0 0 14px 5px #e3c57c,0 0 45px 15px #a78bfa55}
+.room-floor-label{position:absolute;bottom:11px;left:14px;color:#a99ab9;font:9px 'DM Mono',monospace;letter-spacing:.12em}.room-readout{position:absolute;right:14px;bottom:11px;color:#e2c98e;font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.hidden{display:none!important}
+@media(max-width:800px){.metric{grid-column:span 6}.wide,.side{grid-column:span 12}.room-stage{height:220px}}
+@media(max-width:480px){.shell{width:calc(100% - 26px);padding-top:18px}.topbar{align-items:flex-start}.top-actions{max-width:55%}.brand h1{font-size:11px}.brand p{font-size:8px}.intro{margin-top:25px}.card{padding:15px}.metric-value{font-size:27px}.room{height:145px}.room-stage{height:190px}}
+</style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><div class="logo">♛</div><div><h1>WEMMBU BASE</h1><p>UNSTABLE SMP · ROOM SYSTEM</p></div></div>
+      <div class="brand"><div class="logo">♛</div><div><h1>WEMMBU BASE</h1><p>UNSTABLE WORLD / SMART ROOM</p></div></div>
       <div class="top-actions">
         <div class="pill demo" id="connectionPill"><i class="dot"></i><span id="connectionText">DEMO MODE</span></div>
         <button class="btn" id="modeButton" type="button">Demo mode</button>
@@ -94,14 +48,14 @@
     </header>
 
     <section class="intro">
-      <div class="eyebrow">✦ UNSTABLE UNIVERSE // BASE CONTROL ✦</div>
-      <h2>WELCOME TO THE BASE.</h2>
-      <p>Monitor your room. Manage the lights. Stay in control.</p>
+      <div class="eyebrow">UNSTABLE WORLD / PRIVATE BASE SYSTEM</div>
+      <h2>A QUIETER KIND OF CONTROL.</h2>
+      <p>Environmental monitoring and lighting control, connected to your ESP32.</p>
     </section>
 
 
     <section class="card room-card" aria-label="Live room lighting visualization">
-      <div class="card-title"><h3>BASE LIGHTING VIEW</h3><span id="roomLightLabel">LIGHTS OFF</span></div>
+      <div class="card-title"><h3>ROOM LIGHTING</h3><span id="roomLightLabel">LIGHTS OFF</span></div>
       <div class="room-stage" id="roomStage">
         <div class="room" id="roomVisual">
           <div class="room-window"></div>
@@ -136,7 +90,7 @@
       </article>
 
       <article class="card wide">
-        <div class="card-title"><h3>REDSTONE CONTROLS</h3><span>ESP32 OUTPUTS</span></div>
+        <div class="card-title"><h3>LIGHTING</h3><span>ESP32 OUTPUTS</span></div>
         <div class="device-row">
           <div class="device-info"><div class="device-icon">◉</div><div><strong>Built-in LED</strong><small>GPIO 2 · On-board indicator</small></div></div>
           <input class="switch" id="builtinSwitch" type="checkbox" aria-label="Built-in LED">
@@ -149,7 +103,7 @@
       </article>
 
       <article class="card side">
-        <div class="card-title"><h3>BASE STATUS</h3><span>STATUS</span></div>
+        <div class="card-title"><h3>SYSTEM STATUS</h3><span>STATUS</span></div>
         <div class="status-list">
           <div class="status-item"><span>Dashboard</span><strong class="status-value status-good">ONLINE</strong></div>
           <div class="status-item"><span>Supabase</span><strong class="status-value" id="dbStatus">DEMO</strong></div>
@@ -163,15 +117,15 @@
         </div>
       </article>
     </section>
-    <footer class="bottom"><span>WEMMBU BASE · ESP32 + SUPABASE</span><span id="footerMode">Preview data · Not connected to hardware</span></footer>
+    <footer class="bottom"><span>BASE CONTROL · ESP32 / SUPABASE</span><span id="footerMode">Preview data · Not connected to hardware</span></footer>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // Replace these placeholders only when the Supabase project is ready.
     // Use a publishable key (or legacy anon key), NEVER a service_role/secret key.
-    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+    const SUPABASE_URL = "https://uevkcrmfublmuqukscve.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LGvIFyvugwlXWUJy36NHMg_Dj7o9m6U";
     const DEVICE_ID = "smart-room-esp32";
 
     const configured = !SUPABASE_URL.includes("YOUR_PROJECT_REF") &&
@@ -181,7 +135,7 @@
     let session = null;
     let channel = null;
     let demo = !configured;
-    let current = { temperature: 28.5, humidity: 61, builtin: false, external: false, lastUpdate: null };
+    let current = { temperature: 28.5, humidity: 61, builtin: false, external: false, lastUpdate: null, online: false };
     let demoTimer = null;
 
     function setNotice(text, type = "") {
@@ -209,10 +163,11 @@
       $("roomReadout").textContent = activeLights + " / 2 LIGHTS ACTIVE";
       $("roomStage").style.filter = activeLights === 2 ? "brightness(1.22)" : activeLights === 1 ? "brightness(1.1)" : "brightness(.82)";
 
-      $("deviceState").textContent = demo ? "DEMO" : (current.lastUpdate ? "ONLINE" : "WAITING");
-      $("lastSeen").textContent = current.lastUpdate ? new Date(current.lastUpdate).toLocaleTimeString() : (demo ? "Simulated device" : "No heartbeat received");
-      $("espStatus").textContent = demo ? "DEMO" : (current.lastUpdate ? "ONLINE" : "WAITING");
-      $("espStatus").className = "status-value " + (current.lastUpdate && !demo ? "status-good" : "status-wait");
+      const deviceOnline = !demo && current.lastUpdate && (Date.now() - new Date(current.lastUpdate).getTime() < 15000);
+      $("deviceState").textContent = demo ? "PREVIEW" : (deviceOnline ? "ONLINE" : "OFFLINE");
+      $("lastSeen").textContent = current.lastUpdate ? "Last seen " + new Date(current.lastUpdate).toLocaleTimeString() : (demo ? "Simulated device" : "No heartbeat received");
+      $("espStatus").textContent = demo ? "PREVIEW" : (deviceOnline ? "ONLINE" : "OFFLINE");
+      $("espStatus").className = "status-value " + (deviceOnline ? "status-good" : "status-wait");
       $("sensorUpdated").textContent = current.lastUpdate ? new Date(current.lastUpdate).toLocaleTimeString() : (demo ? "Demo data" : "No readings");
       $("builtinSwitch").disabled = !demo && !session;
       $("externalSwitch").disabled = !demo && !session;
@@ -222,7 +177,7 @@
       if (channel && client) { client.removeChannel(channel); channel = null; }
       $("authArea").classList.add("hidden");
       setConnection("DEMO MODE", "demo");
-      current = { temperature: 28.5, humidity: 61, builtin: false, external: false, lastUpdate: new Date().toISOString() };
+      current = { temperature: 28.5, humidity: 61, builtin: false, external: false, lastUpdate: new Date().toISOString(), online: false };
       render();
       setNotice("Demo mode: switches change the preview only. No real device is being controlled.");
       clearInterval(demoTimer);
@@ -309,6 +264,10 @@
         .on("postgres_changes", { event: "*", schema: "public", table: "smart_room_devices", filter: "device_id=eq." + DEVICE_ID }, () => loadLiveData())
         .on("postgres_changes", { event: "*", schema: "public", table: "smart_room_commands", filter: "device_id=eq." + DEVICE_ID }, () => loadLiveData())
         .subscribe();
+      clearInterval(window.smartRoomRefresh);
+      window.smartRoomRefresh = setInterval(() => {
+        if (session && !demo) loadLiveData();
+      }, 6000);
     }
     async function sendCommand() {
       const builtin = $("builtinSwitch").checked;
