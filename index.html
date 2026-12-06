@@ -19,7 +19,24 @@
     .status-list{display:grid;gap:13px}.status-item{display:flex;justify-content:space-between;gap:12px;font-size:12px}.status-item span:first-child{color:var(--muted)}.status-value{font-weight:700;text-align:right}.status-good{color:var(--green)}.status-wait{color:#f4bd60}
     .auth{display:flex;gap:8px;margin-top:14px}.auth input{min-width:0;flex:1;background:#091321;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font:inherit;font-size:12px}.notice{min-height:20px;margin-top:12px;color:var(--muted);font-size:11px}.notice.error{color:#ff9b9b}.notice.good{color:var(--green)}
     .bottom{margin-top:17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#74869f;font-size:11px}.hidden{display:none!important}
-    @media(max-width:760px){.metric{grid-column:span 6}.wide,.side{grid-column:span 12}.topbar{align-items:flex-start}.top-actions{max-width:55%}}
+
+    .room-card{grid-column:span 12;overflow:hidden;position:relative;background:linear-gradient(120deg,#13243a,#0b1422);min-height:280px}
+    .room-stage{height:235px;position:relative;display:grid;place-items:center;perspective:900px;overflow:hidden;border-radius:15px;background:radial-gradient(ellipse at 50% 75%,#1b3b55 0,transparent 58%),linear-gradient(180deg,#0b1422,#101e30)}
+    .room{width:min(520px,86%);height:185px;position:relative;transform:rotateX(8deg);border:1px solid #486078;border-radius:8px;background:linear-gradient(145deg,#263d53,#182b40);box-shadow:0 24px 55px #0008,inset 0 0 0 8px #0a1727}
+    .room:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#54718b55 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#54718b44 50%,transparent 50.2%);opacity:.55}
+    .room-window{position:absolute;left:9%;top:16%;width:22%;height:38%;border:5px solid #718da6;border-radius:4px;background:linear-gradient(135deg,#163c57,#4a7c99);box-shadow:inset 0 0 20px #7cdfff55}
+    .room-window:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #9ab3c8}
+    .room-lamp{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:56px;height:20px;border-radius:50%;background:#9bb4c7;box-shadow:0 0 0 5px #9bb4c722}
+    .room-lamp:after{content:"";position:absolute;left:50%;top:14px;transform:translateX(-50%);width:2px;height:19px;background:#90a9bd}
+    .room-glow{position:absolute;inset:22% 9% 4%;border-radius:50%;background:radial-gradient(ellipse,#ffe9a655 0,transparent 68%);opacity:0;transition:opacity .35s,filter .35s;filter:blur(7px);pointer-events:none}
+    .room-strip{position:absolute;left:8%;right:8%;bottom:12%;height:5px;border-radius:9px;background:#60778b;box-shadow:0 0 0 transparent;transition:.35s}
+    .room-strip.on{background:#b9f5ff;box-shadow:0 0 9px 3px #8beaff,0 0 32px 10px #54cfff88}
+    .room-light-on .room-glow{opacity:1}
+    .room-light-on .room-lamp{background:#e9fbff;box-shadow:0 0 14px 6px #8beaff,0 0 45px 15px #54cfff66}
+    .room-floor-label{position:absolute;bottom:9px;left:14px;color:#a9bed0;font-size:10px;letter-spacing:.16em}
+    .room-readout{position:absolute;right:14px;bottom:9px;color:#b6d9e9;font-size:10px;letter-spacing:.12em}
+    @media(max-width:760px){.room-card{grid-column:span 12}.room-stage{height:210px}.room{height:160px}}
+\n    @media(max-width:760px){.metric{grid-column:span 6}.wide,.side{grid-column:span 12}.topbar{align-items:flex-start}.top-actions{max-width:55%}}
     @media(max-width:440px){.shell{width:min(100% - 24px,1120px);padding-top:18px}.metric{padding:15px}.metric-value{font-size:29px}.card{padding:17px}.topbar{gap:8px}.brand h1{font-size:14px}.pill{font-size:10px;padding:7px 9px}}
   </style>
 </head>
@@ -39,7 +56,21 @@
       <p>Monitor the environment and control your connected lights.</p>
     </section>
 
-    <section class="grid" aria-label="Smart room dashboard">
+
+    <section class="card room-card" aria-label="Live room lighting visualization">
+      <div class="card-title"><h3>Live room view</h3><span id="roomLightLabel">LIGHTS OFF</span></div>
+      <div class="room-stage" id="roomStage">
+        <div class="room" id="roomVisual">
+          <div class="room-window"></div>
+          <div class="room-lamp"></div>
+          <div class="room-glow"></div>
+          <div class="room-strip" id="roomStrip"></div>
+        </div>
+        <div class="room-floor-label">ROOM SIMULATION · GPIO 2 + GPIO 5</div>
+        <div class="room-readout" id="roomReadout">0 / 2 LIGHTS ACTIVE</div>
+      </div>
+    </section>
+\n    <section class="grid" aria-label="Smart room dashboard">
       <article class="card metric">
         <div class="metric-head"><span>TEMPERATURE</span><span class="metric-icon">℃</span></div>
         <div class="metric-value" id="temperature">--<span class="metric-unit"> °C</span></div>
@@ -128,6 +159,13 @@
       $("builtinSwitch").checked = !!current.builtin;
       $("externalSwitch").checked = !!current.external;
       $("lightsOn").innerHTML = (Number(!!current.builtin) + Number(!!current.external)) + '<span class="metric-unit"> / 2</span>';
+      const activeLights = Number(!!current.builtin) + Number(!!current.external);
+      $("roomVisual").classList.toggle("room-light-on", activeLights > 0);
+      $("roomStrip").classList.toggle("on", !!current.external);
+      $("roomLightLabel").textContent = activeLights ? "LIGHTS ON" : "LIGHTS OFF";
+      $("roomReadout").textContent = activeLights + " / 2 LIGHTS ACTIVE";
+      $("roomStage").style.filter = activeLights === 2 ? "brightness(1.22)" : activeLights === 1 ? "brightness(1.1)" : "brightness(.82)";
+
       $("deviceState").textContent = demo ? "DEMO" : (current.lastUpdate ? "ONLINE" : "WAITING");
       $("lastSeen").textContent = current.lastUpdate ? new Date(current.lastUpdate).toLocaleTimeString() : (demo ? "Simulated device" : "No heartbeat received");
       $("espStatus").textContent = demo ? "DEMO" : (current.lastUpdate ? "ONLINE" : "WAITING");
