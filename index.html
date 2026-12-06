@@ -85,51 +85,39 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
 @media(max-width:480px){.shell{width:calc(100% - 24px)}.archive-head{padding:12px}.video-meta{padding:13px}.archive-side{padding:15px}}
 
 
-/* WEMMBU IDENTITY / HIGH-TECH FIELD TERMINAL */
-:root{--signal:#d35c50;--ice:#9bc8d0;--metal:#a6afb8}
-.logo{font:900 22px/1 Manrope,sans-serif;letter-spacing:-.12em;position:relative}
-.logo-mark{color:var(--signal);font-size:13px;margin-left:1px}
-.wemmbu-hero{min-height:350px;position:relative;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;overflow:hidden;margin:26px 0 28px;border:1px solid #34414b;border-radius:7px;background:linear-gradient(105deg,#0e151c 0%,#111923 52%,#17151b 100%);box-shadow:0 24px 75px #0009}
-.wemmbu-hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#d5e4eb08 4px,transparent 5px);opacity:.42;pointer-events:none}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(#7d9aa011 1px,transparent 1px),linear-gradient(90deg,#7d9aa011 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,#000,transparent 90%);pointer-events:none}
-.hero-copy{position:relative;z-index:2;padding:40px 0 42px 42px;max-width:620px}
-.hero-kicker{font:9px 'DM Mono',monospace;letter-spacing:.2em;color:#aab9c3}
-.signal-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 12px var(--signal);margin-right:9px}
-.hero-name{font:900 clamp(45px,7vw,82px)/.98 Manrope,sans-serif;letter-spacing:-.085em;margin:18px 0 10px;color:#f1f3f4;text-shadow:0 0 32px #a5c2d01a}
-.hero-period{color:var(--signal)}
-.hero-subtitle{font:10px 'DM Mono',monospace;letter-spacing:.19em;color:#c1a77a;margin:0 0 18px}
-.hero-description{max-width:420px;color:#9ba8b2;font-size:12px;line-height:1.8;margin:0}
-.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:21px}
-.hero-tags span{border:1px solid #3a4851;background:#101920;padding:7px 9px;color:#a9bbc3;font:8px 'DM Mono',monospace;letter-spacing:.1em}
-.hero-tags span:first-child{color:#e18b7e;border-color:#75433f}
-.hero-channel{display:inline-flex;align-items:center;gap:22px;margin-top:23px;padding:11px 14px;background:#b94f46;color:#fff;text-decoration:none;font:10px 'DM Mono',monospace;letter-spacing:.12em;transition:.2s}
-.hero-channel:hover{background:#d36357;box-shadow:0 0 24px #d35c5040}
-.hero-channel b{font-size:15px}
-.hero-character{height:100%;min-height:350px;position:relative;display:grid;place-items:center;isolation:isolate}
-.hero-character:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#a3c4d022,transparent 68%);filter:blur(8px)}
-.hero-character img{position:relative;z-index:2;height:290px;max-width:85%;object-fit:contain;filter:drop-shadow(0 12px 24px #000c) drop-shadow(0 0 18px #9bc8d02a);image-rendering:auto}
-.character-orbit{position:absolute;z-index:1;border:1px solid #91b7c22b;border-radius:50%;transform:rotate(-22deg)}
-.orbit-one{width:285px;height:112px}.orbit-two{width:230px;height:230px;border-style:dashed;opacity:.55}
-.character-id{position:absolute;top:27px;right:28px;color:#8da2ac;font:8px 'DM Mono',monospace;letter-spacing:.18em}
-.character-caption{position:absolute;z-index:3;bottom:24px;right:25px;display:grid;text-align:right;padding:9px 12px;background:#0a1119d9;border-right:2px solid var(--signal)}
-.character-caption span{font:8px 'DM Mono',monospace;color:#d27a70;letter-spacing:.15em}
-.character-caption strong{font:800 14px Manrope;letter-spacing:.12em}
-.character-caption small{font:8px 'DM Mono',monospace;color:#81919b;letter-spacing:.1em}
-.character-crosshair{position:absolute;width:17px;height:17px;border-color:#a9c7cf66;z-index:1}
-.crosshair-a{left:15%;top:24%;border-left:1px solid;border-top:1px solid}
-.crosshair-b{right:12%;bottom:25%;border-right:1px solid;border-bottom:1px solid}
-.hero-coordinates{position:absolute;left:16px;bottom:12px;color:#60737d;font:8px 'DM Mono',monospace;letter-spacing:.16em}
-.hero-coordinates i{color:var(--signal);font-style:normal;margin:0 7px}
-.archive-feature{border-color:#39444b}
-.archive-head{background:#0c1218}
-.archive-label{color:#c3a878}
-.archive-live{color:#d77b70}
-.archive-side{background:linear-gradient(155deg,#171c22,#10151b)}
-.clue-tag{color:#c3a878}
-.section-kicker{color:#c3a878}
-@media(max-width:760px){.wemmbu-hero{grid-template-columns:1fr;min-height:unset}.hero-copy{padding:30px 25px 0}.hero-character{min-height:280px}.hero-character img{height:250px}.character-id{top:20px;right:20px}.character-caption{bottom:16px;right:16px}.hero-coordinates{display:none}}
-@media(max-width:420px){.hero-name{font-size:51px}.hero-copy{padding:26px 19px 0}.hero-tags span{font-size:7px}.hero-character{min-height:250px}}
-\n</style>
+/* WEMMBU TEXT-FIRST IDENTITY TERMINAL */
+.identity-terminal{position:relative;overflow:hidden;margin:26px 0 28px;border:1px solid #39434c;border-radius:7px;background:linear-gradient(110deg,#0d141b,#151a21 62%,#211719);box-shadow:0 22px 70px #0009}
+.identity-terminal:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#d6e4eb08 4px,transparent 5px);pointer-events:none}
+.identity-terminal:after{content:"";position:absolute;inset:0;background-image:linear-gradient(#8da7b00d 1px,transparent 1px),linear-gradient(90deg,#8da7b00d 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,#000,transparent);pointer-events:none}
+.identity-top,.identity-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 19px;color:#91a2ac;font:9px 'DM Mono',monospace;letter-spacing:.15em}
+.identity-top{border-bottom:1px solid #303a42}.identity-bottom{border-top:1px solid #303a42;color:#6f838e}
+.signal-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d35c50;box-shadow:0 0 12px #d35c50;margin-right:9px}
+.identity-main{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:20px;padding:37px 34px 33px}
+.identity-overline{font:9px 'DM Mono',monospace;letter-spacing:.2em;color:#c2a979}
+.identity-title h2{font:900 clamp(54px,9vw,104px)/.95 Manrope,sans-serif;letter-spacing:-.09em;margin:13px 0 12px;color:#f1f2f1}
+.identity-title h2 span{color:#d35c50;animation:cursorBlink 1.1s steps(2,start) infinite}
+@keyframes cursorBlink{to{visibility:hidden}}
+.identity-tagline{font:11px 'DM Mono',monospace;letter-spacing:.2em;color:#d17a70;margin:0 0 17px}
+.identity-desc{max-width:480px;color:#9ba8b2;font-size:12px;line-height:1.8;margin:0}
+.identity-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:21px}
+.identity-chips span{padding:7px 9px;border:1px solid #3a4851;background:#101920;color:#a9bbc3;font:8px 'DM Mono',monospace;letter-spacing:.1em}
+.identity-chips span:first-child{border-color:#75433f;color:#e18b7e}
+.identity-readout{display:flex;align-items:center;justify-content:center;gap:22px}
+.readout-ring{width:150px;height:150px;border:1px solid #75909a66;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 0 10px #91b7c20a,0 0 0 20px #91b7c207,0 0 35px #9bc8d012}
+.readout-ring:before,.readout-ring:after{content:"";position:absolute;border:1px dashed #8aa8b044;border-radius:50%}
+.readout-ring:before{inset:9px}.readout-ring:after{inset:-8px;border-style:solid;border-color:#d35c5044}
+.ring-inner{width:94px;height:94px;border-radius:50%;background:linear-gradient(145deg,#26343c,#111920);border:1px solid #566873;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-inner b{font:900 42px Manrope;color:#e6e9e8;letter-spacing:-.1em}.ring-inner small{font:8px 'DM Mono',monospace;letter-spacing:.2em;color:#c8ad7c}
+.readout-coords{display:grid;gap:5px;font:8px 'DM Mono',monospace;letter-spacing:.12em;color:#7f919a}
+.readout-coords b{font-size:10px;color:#d7dfe0;margin-bottom:8px}.readout-coords .readout-active{color:#d37b70}
+.intel-panel{min-height:270px;padding:24px 25px;background:radial-gradient(ellipse at 80% 0%,#a35d4b15,transparent 45%),linear-gradient(145deg,#111a21,#0c1218)}
+.intel-symbol{font-size:37px;color:#c5a875;line-height:1;margin-bottom:13px}.intel-heading{font:800 21px Manrope;letter-spacing:-.04em;color:#edf0ef}
+.intel-panel p{max-width:440px;color:#929fa8;font-size:11px;line-height:1.8;margin:8px 0 20px}
+.intel-line{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #29343b;padding:10px 0;font:8px 'DM Mono',monospace;letter-spacing:.1em}
+.intel-line span{color:#758791}.intel-line b{color:#d2d8d8;text-align:right}.intel-line .intel-highlight{color:#d17a70}
+@media(max-width:760px){.identity-main{grid-template-columns:1fr;padding:27px 22px}.identity-readout{justify-content:flex-start;padding:8px 0 5px 4px}.readout-ring{width:120px;height:120px}.ring-inner{width:76px;height:76px}.ring-inner b{font-size:34px}.identity-top,.identity-bottom{padding:11px 13px;font-size:8px}}
+@media(max-width:420px){.identity-title h2{font-size:58px}.identity-desc{font-size:11px}.intel-panel{padding:20px 17px}.intel-heading{font-size:18px}.intel-line{font-size:7px}}
+</style>
 </head>
 <body>
   <main class="shell">
@@ -150,51 +138,32 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
 
 
 
-    <section class="wemmbu-hero" aria-label="Wemmbu player identity">
-      <div class="hero-grid"></div>
-      <div class="hero-copy">
-        <div class="hero-kicker"><span class="signal-dot"></span> PLAYER PROFILE / VERIFIED CREATOR</div>
-        <div class="hero-name">WEMMBU<span class="hero-period">.</span></div>
-        <p class="hero-subtitle">UNSTABLE SMP // UNDERWORLD EXPEDITION</p>
-        <p class="hero-description">The player behind the perspective. Track the transmissions, investigate the Underworld, and separate confirmed footage from theories.</p>
-        <div class="hero-tags"><span>● CREATOR IDENTIFIED</span><span>FIELD DOSSIER 07</span><span>WORLD: UNSTABLE</span></div>
-        <a class="hero-channel" href="https://www.youtube.com/@wemmbumc" target="_blank" rel="noopener">OPEN OFFICIAL CHANNEL <b>↗</b></a>
+    <section class="identity-terminal" aria-label="Wemmbu identity terminal">
+      <div class="identity-top"><span><i class="signal-dot"></i> IDENTITY MATCH / WEMMBU</span><span>UNSTABLE SMP // SUBJECT 001</span></div>
+      <div class="identity-main">
+        <div class="identity-title">
+          <div class="identity-overline">PLAYER FILE // UNDERWORLD OPERATIVE</div>
+          <h2>WEMMBU<span>_</span></h2>
+          <p class="identity-tagline">NOT LOST. JUST FURTHER DOWN.</p>
+          <p class="identity-desc">A field terminal built around Wemmbu's Unstable Universe: expeditions, strange discoveries, and unfinished mysteries.</p>
+          <div class="identity-chips"><span>UNSTABLE SMP</span><span>THE UNDERWORLD</span><span>FIELD LOG 07</span></div>
+        </div>
+        <div class="identity-readout"><div class="readout-ring"><div class="ring-inner"><b>W</b><small>WEMMBU</small></div></div><div class="readout-coords"><span>SUBJECT</span><b>W-001</b><span>STATUS</span><b class="readout-active">ACTIVE / EXPLORING</b></div></div>
       </div>
-      <div class="hero-character">
-        <div class="character-orbit orbit-one"></div><div class="character-orbit orbit-two"></div>
-        <div class="character-crosshair crosshair-a"></div><div class="character-crosshair crosshair-b"></div>
-        <div class="character-id">SUBJECT / 001</div>
-        <img src="https://mc-heads.net/body/Wemmbu/300" alt="Wemmbu's Minecraft player skin" loading="eager" onerror="this.onerror=null;this.src='https://mc-heads.net/avatar/Wemmbu/160'">
-        <div class="character-caption"><span>SKIN MATCH</span><strong>WEMMBU</strong><small>UNSTABLE UNIVERSE</small></div>
-      </div>
-      <div class="hero-coordinates">UW-07 <i>///</i> SIGNAL LOCKED</div>
+      <div class="identity-bottom"><span>ARCHIVE LINK ESTABLISHED</span><span>UW-07 <i>///</i> SIGNAL STABLE</span></div>
     </section>
-\n    <div class="section-kicker">01 / TRANSMISSION LOG — RECENT SIGHTING</div>
-    <section class="archive-grid" aria-label="Wemmbu transmission and Underworld archive">
+    <div class="section-kicker">01 / TRANSMISSION LOG — RECENT SIGHTING</div>
+    <section class="archive-grid" aria-label="Underworld field records">
       <article class="card archive-feature">
-        <div class="archive-head"><span class="archive-label">INCOMING TRANSMISSION / WEMMBU</span><span class="archive-live">● PUBLIC VIDEO</span></div>
-        <div class="video-frame">
-          <iframe src="https://www.youtube-nocookie.com/embed/rRcSULCJcAI" title="Wemmbu — I Explored Beyond the Minecraft Nether" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <div class="video-meta">
-          <h3>I Explored Beyond the Minecraft Nether</h3>
-          <p>Wemmbu · Unstable Universe · Published December 5, 2026. The latest Underworld expedition and the search for the Forge.</p>
-          <div class="video-stats"><span>▶ 1.56M views*</span><span>◈ UNDERWORLD EXPEDITION</span><span>↗ <a href="https://www.youtube.com/watch?v=rRcSULCJcAI" target="_blank" rel="noopener" style="color:#d0bd91">WATCH ON YOUTUBE</a></span></div>
-          <p style="margin-top:10px;font-size:9px;color:#777f87">*View count recorded when this page's reference data was checked; YouTube's live count may differ.</p>
-        </div>
+        <div class="archive-head"><span class="archive-label">FIELD MONITOR / LIVE INTEL</span><span class="archive-live">● ARCHIVE SYNC</span></div>
+        <div class="intel-panel"><div class="intel-symbol">⌖</div><div class="intel-heading">BEYOND THE KNOWN WORLD</div><p>Wemmbu's Underworld expedition is logged here as a field record. Follow the clues. Don't mistake theories for confirmed facts.</p><div class="intel-line"><span>EXPEDITION</span><b>THE NETHER / BEYOND</b></div><div class="intel-line"><span>PRIMARY LEAD</span><b>THE COMPASS → FORGE</b></div><div class="intel-line"><span>ARCHIVE STATUS</span><b class="intel-highlight">INVESTIGATION OPEN</b></div></div>
       </article>
-      <aside class="card archive-side">
-        <div class="archive-label">RESTRICTED RECORDS / 04 FILES</div>
-        <h3>THE UNDERWORLD DOSSIER</h3>
-        <div class="sub">UNSTABLE UNIVERSE · FIELD NOTES</div>
-        <div class="clue-list">
-          <div class="clue"><div class="clue-no">01</div><div><strong>THE COMPASS</strong><small>A strange compass becomes the lead in the search for the Forge.</small><span class="clue-tag">OBSERVED IN EPISODE</span></div></div>
-          <div class="clue"><div class="clue-no">02</div><div><strong>THE FORGE</strong><small>The destination behind the expedition. Its full nature remains unclear.</small><span class="clue-tag">UNRESOLVED</span></div></div>
-          <div class="clue"><div class="clue-no">03</div><div><strong>THE GRAVEYARD</strong><small>A place in the Underworld connected to players Wemmbu banned.</small><span class="clue-tag">OBSERVED IN EPISODE</span></div></div>
-          <div class="clue"><div class="clue-no">04</div><div><strong>THE DEEP</strong><small>Unknown territory. Keep watching for new evidence before drawing conclusions.</small><span class="clue-tag">OPEN FILE</span></div></div>
-        </div>
-        <div class="archive-note">ARCHIVE NOTICE: This is a fan-made interface. Episode observations are separated from theories. No unconfirmed theory is presented as official canon.</div>
-      </aside>
+      <aside class="card archive-side"><div class="archive-label">RESTRICTED RECORDS / 04 FILES</div><h3>THE UNDERWORLD DOSSIER</h3><div class="sub">UNSTABLE UNIVERSE · FIELD NOTES</div><div class="clue-list">
+        <div class="clue"><div class="clue-no">01</div><div><strong>THE COMPASS</strong><small>A strange compass becomes the lead in the search for the Forge.</small><span class="clue-tag">OBSERVED IN EPISODE</span></div></div>
+        <div class="clue"><div class="clue-no">02</div><div><strong>THE FORGE</strong><small>The destination behind the expedition. Its full nature remains unclear.</small><span class="clue-tag">UNRESOLVED</span></div></div>
+        <div class="clue"><div class="clue-no">03</div><div><strong>THE GRAVEYARD</strong><small>A place in the Underworld connected to players Wemmbu banned.</small><span class="clue-tag">OBSERVED IN EPISODE</span></div></div>
+        <div class="clue"><div class="clue-no">04</div><div><strong>THE DEEP</strong><small>Unknown territory. Keep watching for new evidence before drawing conclusions.</small><span class="clue-tag">OPEN FILE</span></div></div>
+      </div><div class="archive-note">FAN-MADE INTERFACE. Episode observations are separated from theories; unconfirmed theories are not official canon.</div></aside>
     </section>
     <div class="section-kicker">02 / BASE SYSTEMS — LOCAL ENVIRONMENT</div>
     <section class="card room-card" aria-label="Live room lighting visualization">
@@ -399,7 +368,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
         current.external = !!commandResult.data.led_external;
       }
       setConnection("SUPABASE CONNECTED", "live");
-      setNotice("Live database connected. Commands are saved for the ESP32 to read.", "good");
+      setNotice("Live database connected. Light commands sync to the ESP32.", "good");
       render();
       if (channel) client.removeChannel(channel);
       channel = client.channel("smart-room-dashboard")
@@ -433,11 +402,11 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
         updated_at: new Date().toISOString()
       }, { onConflict: "device_id" });
       if (error) {
-        setNotice("Command failed: " + error.message, "error");
+        setNotice("Could not save command. Check the room-owner access policy: " + error.message, "error");
       } else {
         current.builtin = builtin;
         current.external = external;
-        setNotice("Command saved to Supabase. The ESP32 will apply it when its command polling is added.", "good");
+        setNotice("Command saved. ESP32 should apply it on its next cloud poll (about 2 seconds).", "good");
       }
       render();
     }
