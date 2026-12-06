@@ -15,7 +15,7 @@ The site starts in **Demo mode** while the Supabase placeholders remain unchange
 ## Connect Supabase later
 
 1. Choose and activate the Supabase project for Smart Room.
-2. Open the Supabase SQL Editor and run `supabase/schema.sql`.
+2. In `supabase/schema.sql`, replace `YOUR_OWNER_EMAIL@example.com` with the exact email you will use to sign in, then run the file in the Supabase SQL Editor.
 3. In `index.html`, replace:
    - `YOUR_PROJECT_REF` with the project reference in the project URL.
    - `YOUR_SUPABASE_PUBLISHABLE_KEY` with the project's publishable key (or legacy anon key).
