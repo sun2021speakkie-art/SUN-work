@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080d18">
+  <meta name="theme-color" content="#100b1d">
   <meta name="description" content="Smart Room dashboard for ESP32 temperature, humidity and room light monitoring.">
-  <title>Smart Room | IoT Dashboard</title>
+  <title>WEMMBU BASE | Smart Room</title>
   <style>
     :root{color-scheme:dark;--bg:#080d18;--panel:#111c2d;--panel2:#0d1726;--line:#26364d;--muted:#91a2bb;--text:#eef5ff;--cyan:#68d7ee;--green:#43d6a0;--red:#ff7474;--shadow:0 24px 70px #0006}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% -5%,#16324b 0,transparent 38%),radial-gradient(ellipse at 95% 15%,#192849 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
@@ -38,12 +38,55 @@
     @media(max-width:760px){.room-card{grid-column:span 12}.room-stage{height:210px}.room{height:160px}}
 \n    @media(max-width:760px){.metric{grid-column:span 6}.wide,.side{grid-column:span 12}.topbar{align-items:flex-start}.top-actions{max-width:55%}}
     @media(max-width:440px){.shell{width:min(100% - 24px,1120px);padding-top:18px}.metric{padding:15px}.metric-value{font-size:29px}.card{padding:17px}.topbar{gap:8px}.brand h1{font-size:14px}.pill{font-size:10px;padding:7px 9px}}
+
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap');
+    :root{color-scheme:dark;--bg:#0b0712;--panel:#1a1028;--panel2:#120b1e;--line:#493264;--muted:#b8a8c9;--text:#fff7e8;--cyan:#c69cff;--green:#d7b65d;--red:#ff7474;--shadow:0 22px 70px #0009}
+    body{background:radial-gradient(ellipse at 18% -5%,#48266c 0,transparent 38%),radial-gradient(ellipse at 95% 15%,#352044 0,transparent 32%),linear-gradient(180deg,#0b0712,#130b1d 60%,#090610);font-family:'Rajdhani',ui-sans-serif,system-ui,sans-serif}
+    .shell{max-width:1180px}
+    .logo{border-radius:7px;background:linear-gradient(145deg,#60378a,#241336);border:2px solid #d7b65d;color:#f4d98b;font-size:23px;box-shadow:0 0 22px #9b63d455}
+    .brand h1,.intro h2,.card-title h3{font-family:'Press Start 2P','Rajdhani',sans-serif}
+    .brand h1{font-size:12px;line-height:1.8;letter-spacing:.04em;color:#f2d68b}
+    .brand p{letter-spacing:.14em}
+    .pill{border-radius:7px;background:#1b1128;border-color:#5b3a76}
+    .pill.live .dot{background:#e4c66d;box-shadow:0 0 12px #e4c66d}
+    .btn{border-radius:6px;background:#2b1940;border:1px solid #76529a;box-shadow:inset 0 -3px #120a1c}
+    .btn:hover{background:#3b2455}
+    .btn.primary{background:#60418a;border-color:#b58ae2}
+    .intro{padding:20px 22px;border:1px solid #53376c;border-left:5px solid #d7b65d;background:linear-gradient(100deg,#241432dd,#130c20dd);box-shadow:0 12px 35px #0005}
+    .eyebrow{color:#e3c56e;letter-spacing:.24em}
+    .intro h2{font-size:clamp(18px,3vw,28px);line-height:1.65;letter-spacing:0;color:#f4d98b;text-shadow:0 3px #5a3672}
+    .intro p{font-size:18px}
+    .card{border-radius:8px;background:linear-gradient(145deg,#241632,#130d20);border:1px solid #52376a;box-shadow:0 14px 38px #0007,inset 0 1px #ffffff0b}
+    .metric-icon,.device-icon{border-radius:5px;background:#39234e;color:#f0d58a;border:1px solid #654782}
+    .metric-value{color:#fff1d0}
+    .card-title h3{font-size:10px;line-height:1.8;letter-spacing:0;color:#f0d58a}
+    .device-row{border-top-color:#49315d}
+    .switch{border-radius:5px;background:#38264a;border:1px solid #785b8f}
+    .switch:before{border-radius:3px;background:#e8d9f5}
+    .switch:checked{background:#8761ad;border-color:#d7b65d}
+    .switch:checked:before{background:#ffe7a1}
+    .status-good{color:#e6ca75}
+    .status-wait{color:#c5a1e8}
+    .auth input{background:#100a19;border-color:#52376a;border-radius:6px}
+    .room-card{background:linear-gradient(120deg,#241632,#100a19)}
+    .room-stage{background:radial-gradient(ellipse at 50% 78%,#593778 0,transparent 58%),linear-gradient(180deg,#10091a,#21122e);border:1px solid #49315d;border-radius:7px}
+    .room{border:2px solid #a47bc1;border-radius:3px;background:linear-gradient(145deg,#4b3260,#251735);box-shadow:0 24px 55px #0009,inset 0 0 0 8px #160d20}
+    .room-window{border-color:#b99bdb;background:linear-gradient(135deg,#38224f,#9a6fc1);box-shadow:inset 0 0 20px #d7b65d55}
+    .room-lamp{border-radius:3px;background:#9a7bb6}
+    .room-glow{background:radial-gradient(ellipse,#e3c56e77 0,transparent 68%)}
+    .room-strip{border-radius:0;background:#80659a}
+    .room-strip.on{background:#f2d47c;box-shadow:0 0 9px 3px #f2d47c,0 0 32px 10px #c28bff88}
+    .room-light-on .room-lamp{background:#ffe9a8;box-shadow:0 0 14px 6px #f2d47c,0 0 45px 15px #a86be866}
+    .room-floor-label,.room-readout{color:#e2c9f2}
+    .bottom{color:#9b85ae}
+    @media(max-width:760px){.brand h1{font-size:10px}.intro{padding:16px}}
+
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><div class="logo">⌂</div><div><h1>SMART ROOM</h1><p>ESP32 · HOME ENVIRONMENT</p></div></div>
+      <div class="brand"><div class="logo">♛</div><div><h1>WEMMBU BASE</h1><p>UNSTABLE SMP · ROOM SYSTEM</p></div></div>
       <div class="top-actions">
         <div class="pill demo" id="connectionPill"><i class="dot"></i><span id="connectionText">DEMO MODE</span></div>
         <button class="btn" id="modeButton" type="button">Demo mode</button>
@@ -51,14 +94,14 @@
     </header>
 
     <section class="intro">
-      <div class="eyebrow">Room overview</div>
-      <h2>Your room, at a glance.</h2>
-      <p>Monitor the environment and control your connected lights.</p>
+      <div class="eyebrow">✦ UNSTABLE UNIVERSE // BASE CONTROL ✦</div>
+      <h2>WELCOME TO THE BASE.</h2>
+      <p>Monitor your room. Manage the lights. Stay in control.</p>
     </section>
 
 
     <section class="card room-card" aria-label="Live room lighting visualization">
-      <div class="card-title"><h3>Live room view</h3><span id="roomLightLabel">LIGHTS OFF</span></div>
+      <div class="card-title"><h3>BASE LIGHTING VIEW</h3><span id="roomLightLabel">LIGHTS OFF</span></div>
       <div class="room-stage" id="roomStage">
         <div class="room" id="roomVisual">
           <div class="room-window"></div>
@@ -93,7 +136,7 @@
       </article>
 
       <article class="card wide">
-        <div class="card-title"><h3>Light controls</h3><span>ESP32 OUTPUTS</span></div>
+        <div class="card-title"><h3>REDSTONE CONTROLS</h3><span>ESP32 OUTPUTS</span></div>
         <div class="device-row">
           <div class="device-info"><div class="device-icon">◉</div><div><strong>Built-in LED</strong><small>GPIO 2 · On-board indicator</small></div></div>
           <input class="switch" id="builtinSwitch" type="checkbox" aria-label="Built-in LED">
@@ -106,7 +149,7 @@
       </article>
 
       <article class="card side">
-        <div class="card-title"><h3>System connection</h3><span>STATUS</span></div>
+        <div class="card-title"><h3>BASE STATUS</h3><span>STATUS</span></div>
         <div class="status-list">
           <div class="status-item"><span>Dashboard</span><strong class="status-value status-good">ONLINE</strong></div>
           <div class="status-item"><span>Supabase</span><strong class="status-value" id="dbStatus">DEMO</strong></div>
@@ -120,7 +163,7 @@
         </div>
       </article>
     </section>
-    <footer class="bottom"><span>SMART ROOM · Built with ESP32 + Supabase</span><span id="footerMode">Preview data · Not connected to hardware</span></footer>
+    <footer class="bottom"><span>WEMMBU BASE · ESP32 + SUPABASE</span><span id="footerMode">Preview data · Not connected to hardware</span></footer>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
