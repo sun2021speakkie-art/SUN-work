@@ -36,25 +36,31 @@ alter table public.smart_room_commands enable row level security;
 
 -- Authenticated dashboard users can read the room state.
 drop policy if exists "room users read devices" on public.smart_room_devices;
-create policy "room users read devices"
-  on public.smart_room_devices for select to authenticated using (true);
+create policy "room owner reads devices"
+  on public.smart_room_devices for select to authenticated
+  using (lower((select auth.jwt() ->> 'email')) = lower('YOUR_OWNER_EMAIL@example.com'));
 
 drop policy if exists "room users read sensor readings" on public.smart_room_readings;
-create policy "room users read sensor readings"
-  on public.smart_room_readings for select to authenticated using (true);
+create policy "room owner reads sensor readings"
+  on public.smart_room_readings for select to authenticated
+  using (lower((select auth.jwt() ->> 'email')) = lower('YOUR_OWNER_EMAIL@example.com'));
 
 drop policy if exists "room users read commands" on public.smart_room_commands;
-create policy "room users read commands"
-  on public.smart_room_commands for select to authenticated using (true);
+create policy "room owner reads commands"
+  on public.smart_room_commands for select to authenticated
+  using (lower((select auth.jwt() ->> 'email')) = lower('YOUR_OWNER_EMAIL@example.com'));
 
 -- Signed-in dashboard users may create/update light commands.
 drop policy if exists "room users create commands" on public.smart_room_commands;
-create policy "room users create commands"
-  on public.smart_room_commands for insert to authenticated with check (true);
+create policy "room owner creates commands"
+  on public.smart_room_commands for insert to authenticated
+  with check (lower((select auth.jwt() ->> 'email')) = lower('YOUR_OWNER_EMAIL@example.com'));
 
 drop policy if exists "room users update commands" on public.smart_room_commands;
-create policy "room users update commands"
-  on public.smart_room_commands for update to authenticated using (true) with check (true);
+create policy "room owner updates commands"
+  on public.smart_room_commands for update to authenticated
+  using (lower((select auth.jwt() ->> 'email')) = lower('YOUR_OWNER_EMAIL@example.com'))
+  with check (lower((select auth.jwt() ->> 'email')) = lower('YOUR_OWNER_EMAIL@example.com'));
 
 grant select on public.smart_room_devices to authenticated;
 grant select on public.smart_room_readings to authenticated;
