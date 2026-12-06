@@ -223,8 +223,8 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
           <div class="status-item"><span>Last sensor update</span><strong class="status-value" id="sensorUpdated">Demo data</strong></div>
         </div>
         <div id="authArea" class="hidden">
-          <div class="auth"><input id="emailInput" type="email" autocomplete="email" placeholder="Your email for sign-in"><button class="btn primary" id="signInButton" type="button">Sign in</button></div>
-          <div class="notice" id="authNotice">Sign in to control this room from the live database.</div>
+          <button class="btn primary" id="googleSignInButton" type="button">Continue with Google</button>
+          <div class="notice" id="authNotice">Sign in with your Google account to access live room controls.</div>
           <button class="btn hidden" id="signOutButton" type="button">Sign out</button>
         </div>
       </article>
@@ -337,10 +337,9 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
       });
     }
     function updateAuthUI() {
-      $("signInButton").classList.toggle("hidden", !!session);
-      $("emailInput").classList.toggle("hidden", !!session);
+      $("googleSignInButton").classList.toggle("hidden", !!session);
       $("signOutButton").classList.toggle("hidden", !session);
-      $("authNotice").textContent = session ? "Signed in. Live room controls are enabled." : "Sign in to control this room from the live database.";
+      $("authNotice").textContent = session ? "Google account connected. Live room controls are enabled." : "Continue with Google to access live room controls.";
     }
     async function loadLiveData() {
       setConnection("LOADING", "");
@@ -416,13 +415,19 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
       if (demo && configured) startLive();
       else startDemo();
     });
-    $("signInButton").addEventListener("click", async () => {
-      const email = $("emailInput").value.trim();
-      if (!email) { $("authNotice").textContent = "Enter your email first."; return; }
-      $("signInButton").disabled = true;
-      const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href.split("#")[0] } });
-      $("signInButton").disabled = false;
-      $("authNotice").textContent = error ? error.message : "Sign-in link sent. Check your email, then return to this dashboard.";
+    $("googleSignInButton").addEventListener("click", async () => {
+      $("googleSignInButton").disabled = true;
+      $("authNotice").textContent = "Connecting to Google...";
+      const redirectTo = window.location.origin + window.location.pathname;
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo }
+      });
+      if (error) {
+        $("googleSignInButton").disabled = false;
+        $("authNotice").textContent = error.message;
+        $("authNotice").className = "notice error";
+      }
     });
     $("signOutButton").addEventListener("click", async () => { await client.auth.signOut(); });
     if (configured) startLive(); else startDemo();
