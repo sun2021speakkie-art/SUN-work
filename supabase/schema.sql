@@ -27,8 +27,18 @@ create table if not exists public.smart_room_commands (
   device_id text primary key references public.smart_room_devices(device_id) on delete cascade,
   led_builtin boolean not null default false,
   led_external boolean not null default false,
+  servo_angle integer not null default 90 check (servo_angle between 0 and 180),
+  servo_speed integer not null default 50 check (servo_speed between 1 and 100),
   updated_at timestamptz not null default now()
 );
+
+-- Upgrade existing installations without deleting current LED settings.
+alter table public.smart_room_commands
+  add column if not exists servo_angle integer not null default 90
+    check (servo_angle between 0 and 180);
+alter table public.smart_room_commands
+  add column if not exists servo_speed integer not null default 50
+    check (servo_speed between 1 and 100);
 
 alter table public.smart_room_devices enable row level security;
 alter table public.smart_room_readings enable row level security;
