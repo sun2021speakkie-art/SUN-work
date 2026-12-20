@@ -26,7 +26,7 @@ const char* WIFI_SSID = "YOUR_WIFI_NAME";
 const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 
 const char* SUPABASE_URL = "https://uevkcrmfublmuqukscve.supabase.co";
-const char* SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const char* SUPABASE_KEY = "sb_publishable_LGvIFyvugwlXWUJy36NHMg_Dj7o9m6U";
 const char* DEVICE_ID = "smart-room-esp32";
 
 constexpr int SERVO_PIN = 18;
