@@ -110,3 +110,12 @@ end $$;
 -- Device registration / sensor inserts will be added through a protected
 -- Supabase Edge Function in the next integration phase. Do not add public
 -- anon write policies to these tables.
+
+
+-- Allow the ESP32 to read the current target command.
+-- This policy is read-only for the public/anon role; dashboard writes
+-- remain restricted to authenticated room owners by the policies above.
+drop policy if exists "device reads servo commands" on public.smart_room_commands;
+create policy "device reads servo commands"
+  on public.smart_room_commands for select to anon
+  using (true);
