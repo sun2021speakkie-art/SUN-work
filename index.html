@@ -21,6 +21,7 @@
 .wide{grid-column:span 7}.side{grid-column:span 5}.card-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.card-title h3{font-size:12px;margin:0;font-weight:700;letter-spacing:.015em}.card-title span{font:9px 'DM Mono',monospace;color:var(--muted);letter-spacing:.1em}
 .device-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #292532}.device-row:first-of-type{border-top:0;padding-top:0}.device-info{display:flex;align-items:center;gap:11px}.device-icon{width:36px;height:36px;border-radius:9px;background:#282235;display:grid;place-items:center;color:var(--gold);font-size:16px}.device-info strong{display:block;font-size:12px}.device-info small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
 .switch{appearance:none;width:45px;height:25px;border-radius:99px;background:#393443;border:1px solid #514b5d;position:relative;cursor:pointer;transition:.2s;flex:none}.switch:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;border-radius:50%;background:#d9d4e1;transition:.2s;box-shadow:0 2px 5px #0006}.switch:checked{background:#7656a8;border-color:#aa8bd2}.switch:checked:before{transform:translateX(20px);background:#fff}.switch:disabled{opacity:.4;cursor:not-allowed}.switch:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.servo-controls{display:grid;gap:16px}.servo-readout{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;background:#0b1015;border:1px solid #2d3940;border-radius:5px}.servo-angle{font:700 32px Manrope;color:#e5d7b4;letter-spacing:-.06em}.servo-angle small{font:9px 'DM Mono',monospace;color:#8d9aa1;letter-spacing:.12em}.servo-range{width:100%;accent-color:#b7a16d;cursor:pointer}.servo-presets{display:flex;gap:7px;flex-wrap:wrap}.servo-presets .btn{flex:1;min-width:48px}.servo-actions{display:flex;gap:8px;flex-wrap:wrap}.servo-actions .btn{flex:1}.servo-field{display:grid;gap:7px}.servo-field label{display:flex;justify-content:space-between;color:#aab4ba;font:9px 'DM Mono',monospace;letter-spacing:.1em}.servo-hint{color:#84919a;font-size:10px;line-height:1.6}.servo-track{height:5px;background:#303941;border-radius:8px;overflow:hidden}.servo-track span{display:block;height:100%;background:linear-gradient(90deg,#8aa79e,#c7ad78);transition:width .2s}
 .status-list{display:grid;gap:12px}.status-item{display:flex;justify-content:space-between;gap:12px;font-size:11px}.status-item span:first-child{color:var(--muted)}.status-value{font:500 10px 'DM Mono',monospace;letter-spacing:.05em;text-align:right}.status-good{color:var(--green)}.status-wait{color:var(--gold)}
 .auth{display:flex;gap:8px;margin-top:15px}.auth input{min-width:0;flex:1;background:#0c0b11;border:1px solid var(--line);border-radius:7px;padding:10px 11px;color:var(--text);font:11px Manrope}.notice{min-height:18px;margin-top:12px;color:var(--muted);font-size:10px}.notice.error{color:#ef9b9f}.notice.good{color:var(--green)}
 .bottom{margin-top:18px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#777183;font:9px 'DM Mono',monospace;letter-spacing:.08em}
@@ -214,6 +215,38 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
         <p class="notice" id="controlNotice" role="status" aria-live="polite">Demo controls are local only. Connect Supabase to send real commands.</p>
       </article>
 
+      <article class="card wide">
+        <div class="card-title"><h3>SERVO CONTROL</h3><span>SG90 · GPIO 18</span></div>
+        <div class="servo-controls">
+          <div class="servo-readout">
+            <div><div class="eyebrow">TARGET ANGLE</div><div class="servo-angle"><span id="servoAngleValue">90</span><small> DEG</small></div></div>
+            <div style="text-align:right"><div class="eyebrow">MOTION SPEED</div><strong id="servoSpeedValue">50%</strong><div class="servo-hint">1 = slow · 100 = fast</div></div>
+          </div>
+          <div class="servo-field">
+            <label for="servoAngle"><span>ANGLE</span><span>0° — 180°</span></label>
+            <input class="servo-range" id="servoAngle" type="range" min="0" max="180" step="1" value="90">
+            <div class="servo-track"><span id="servoAngleTrack" style="width:50%"></span></div>
+          </div>
+          <div class="servo-presets" aria-label="Servo angle presets">
+            <button class="btn" type="button" data-angle="0">0°</button>
+            <button class="btn" type="button" data-angle="45">45°</button>
+            <button class="btn" type="button" data-angle="90">90°</button>
+            <button class="btn" type="button" data-angle="135">135°</button>
+            <button class="btn" type="button" data-angle="180">180°</button>
+          </div>
+          <div class="servo-field">
+            <label for="servoSpeed"><span>TRAVEL SPEED</span><span>LOW — HIGH</span></label>
+            <input class="servo-range" id="servoSpeed" type="range" min="1" max="100" step="1" value="50">
+          </div>
+          <div class="servo-actions">
+            <button class="btn primary" id="servoMoveButton" type="button">MOVE SERVO</button>
+            <button class="btn" id="servoCenterButton" type="button">CENTER · 90°</button>
+          </div>
+          <p class="servo-hint">Choose an angle and speed, then press MOVE SERVO. Speed controls how quickly the firmware travels to the target angle.</p>
+          <p class="notice" id="servoNotice" role="status" aria-live="polite">Demo mode: movement is previewed only.</p>
+        </div>
+      </article>
+
       <article class="card side">
         <div class="card-title"><h3>SYSTEM STATUS</h3><span>STATUS</span></div>
         <div class="status-list">
@@ -247,7 +280,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
     let session = null;
     let channel = null;
     let demo = !configured;
-    let current = { temperature: 28.5, humidity: 61, builtin: false, external: false, lastUpdate: null, online: false };
+    let current = { temperature: 28.5, humidity: 61, builtin: false, external: false, servo_angle: 90, servo_speed: 50, lastUpdate: null, online: false };
     let demoTimer = null;
 
     function setNotice(text, type = "") {
@@ -267,6 +300,11 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
       $("humidity").innerHTML = Number.isFinite(current.humidity) ? Math.round(current.humidity) + '<span class="metric-unit"> %</span>' : '--<span class="metric-unit"> %</span>';
       $("builtinSwitch").checked = !!current.builtin;
       $("externalSwitch").checked = !!current.external;
+      $("servoAngle").value = current.servo_angle;
+      $("servoAngleValue").textContent = current.servo_angle;
+      $("servoAngleTrack").style.width = (current.servo_angle / 180 * 100) + "%";
+      $("servoSpeed").value = current.servo_speed;
+      $("servoSpeedValue").textContent = current.servo_speed + "%";
       $("lightsOn").innerHTML = (Number(!!current.builtin) + Number(!!current.external)) + '<span class="metric-unit"> / 2</span>';
       const activeLights = Number(!!current.builtin) + Number(!!current.external);
       $("roomVisual").classList.toggle("room-light-on", activeLights > 0);
@@ -289,7 +327,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
       if (channel && client) { client.removeChannel(channel); channel = null; }
       $("authArea").classList.add("hidden");
       setConnection("DEMO MODE", "demo");
-      current = { temperature: 28.5, humidity: 61, builtin: false, external: false, lastUpdate: new Date().toISOString(), online: false };
+      current = { temperature: 28.5, humidity: 61, builtin: false, external: false, servo_angle: 90, servo_speed: 50, lastUpdate: new Date().toISOString(), online: false };
       render();
       setNotice("Demo mode: switches change the preview only. No real device is being controlled.");
       clearInterval(demoTimer);
@@ -346,7 +384,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
       const [readingResult, deviceResult, commandResult] = await Promise.all([
         client.from("smart_room_readings").select("temperature,humidity,created_at").eq("device_id", DEVICE_ID).order("created_at", { ascending: false }).limit(1).maybeSingle(),
         client.from("smart_room_devices").select("is_online,last_seen").eq("device_id", DEVICE_ID).maybeSingle(),
-        client.from("smart_room_commands").select("led_builtin,led_external,updated_at").eq("device_id", DEVICE_ID).maybeSingle()
+        client.from("smart_room_commands").select("led_builtin,led_external,servo_angle,servo_speed,updated_at").eq("device_id", DEVICE_ID).maybeSingle()
       ]);
       const err = readingResult.error || deviceResult.error || commandResult.error;
       if (err) {
@@ -364,7 +402,7 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
       }
       if (commandResult.data) {
         current.builtin = !!commandResult.data.led_builtin;
-        current.external = !!commandResult.data.led_external;
+        current.external = !!commandResult.data.led_external;\n        current.servo_angle = Number(commandResult.data.servo_angle ?? 90);\n        current.servo_speed = Number(commandResult.data.servo_speed ?? 50);
       }
       setConnection("SUPABASE CONNECTED", "live");
       setNotice("Live database connected. Light commands sync to the ESP32.", "good");
@@ -398,6 +436,8 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
         device_id: DEVICE_ID,
         led_builtin: builtin,
         led_external: external,
+        servo_angle: Number(current.servo_angle ?? 90),
+        servo_speed: Number(current.servo_speed ?? 50),
         updated_at: new Date().toISOString()
       }, { onConflict: "device_id" });
       if (error) {
@@ -409,6 +449,59 @@ body{background:radial-gradient(ellipse at 78% 0%,#1d2930 0,transparent 34%),rad
       }
       render();
     }
+    function updateServoPreview() {
+      $("servoAngleValue").textContent = $("servoAngle").value;
+      $("servoAngleTrack").style.width = (Number($("servoAngle").value) / 180 * 100) + "%";
+      $("servoSpeedValue").textContent = $("servoSpeed").value + "%";
+    }
+    async function sendServoCommand() {
+      const angle = Math.max(0, Math.min(180, Number($("servoAngle").value)));
+      const speed = Math.max(1, Math.min(100, Number($("servoSpeed").value)));
+      if (demo) {
+        current.servo_angle = angle;
+        current.servo_speed = speed;
+        updateServoPreview();
+        $("servoNotice").textContent = "Preview updated: " + angle + "° at " + speed + "% speed. No hardware command sent.";
+        return;
+      }
+      if (!session) {
+        $("servoNotice").textContent = "Sign in before sending servo commands.";
+        $("servoNotice").className = "notice error";
+        return;
+      }
+      $("servoMoveButton").disabled = true;
+      $("servoNotice").textContent = "Saving servo target...";
+      const { error } = await client.from("smart_room_commands").upsert({
+        device_id: DEVICE_ID,
+        led_builtin: !!current.builtin,
+        led_external: !!current.external,
+        servo_angle: angle,
+        servo_speed: speed,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "device_id" });
+      $("servoMoveButton").disabled = false;
+      if (error) {
+        $("servoNotice").textContent = "Could not save servo target: " + error.message;
+        $("servoNotice").className = "notice error";
+      } else {
+        current.servo_angle = angle;
+        current.servo_speed = speed;
+        $("servoNotice").textContent = "Target saved to Supabase. The ESP32 firmware must poll and apply servo_angle / servo_speed.";
+        $("servoNotice").className = "notice good";
+      }
+    }
+    $("servoAngle").addEventListener("input", updateServoPreview);
+    $("servoSpeed").addEventListener("input", updateServoPreview);
+    document.querySelectorAll("[data-angle]").forEach(button => button.addEventListener("click", () => {
+      $("servoAngle").value = button.dataset.angle;
+      updateServoPreview();
+    }));
+    $("servoMoveButton").addEventListener("click", sendServoCommand);
+    $("servoCenterButton").addEventListener("click", () => {
+      $("servoAngle").value = 90;
+      updateServoPreview();
+      sendServoCommand();
+    });
     $("builtinSwitch").addEventListener("change", sendCommand);
     $("externalSwitch").addEventListener("change", sendCommand);
     $("modeButton").addEventListener("click", () => {
