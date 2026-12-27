@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b0e">
+<title>SERVO CONTROL // UNDERWORLD ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080b0e;--panel:#111820;--line:#2b3941;--muted:#91a0a8;--text:#edf2f2;--cyan:#83d7c8;--gold:#c9ae78;--green:#8dc4a7;--red:#dc8c83;--mono:"DM Mono",monospace;--sans:Manrope,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 0%,#1c333455,transparent 38%),linear-gradient(145deg,#080b0e,#0c1117);color:var(--text);font:14px/1.6 var(--sans)}
+.wrap{width:min(1050px,calc(100% - 34px));margin:auto}header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.16em}.brand span{color:var(--cyan)}a{color:var(--cyan);text-decoration:none}.mono,.eyebrow{font:10px var(--mono);letter-spacing:.17em;color:var(--gold)}
+.link{font:10px var(--mono);border:1px solid var(--line);padding:8px 11px;color:var(--muted)}
+main{padding:58px 0}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:27px}.hero h1{font-size:clamp(38px,7vw,68px);letter-spacing:-.08em;line-height:.98;margin:13px 0}.hero h1 span{color:var(--cyan)}.hero p{color:#a2b0b7;max-width:600px;margin:0;font-size:13px}
+.status{border:1px solid var(--line);background:#111820;padding:11px 14px;min-width:170px}.status small{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.13em}.status strong{display:block;margin-top:5px;font:11px var(--mono);color:var(--gold)}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.card{background:linear-gradient(145deg,#141d25,#0f151c);border:1px solid var(--line);padding:22px;min-width:0}.card h2{font-size:15px;letter-spacing:.02em;margin:0 0 18px}.readout{display:flex;justify-content:space-between;align-items:center;padding:18px;background:#080e13;border:1px solid #2c3b43;margin-bottom:20px}.angle{font-size:54px;line-height:1;font-weight:800;letter-spacing:-.08em;color:var(--cyan);font-variant-numeric:tabular-nums}.angle small{font:10px var(--mono);letter-spacing:.12em;color:var(--muted)}.target{font:10px var(--mono);color:var(--muted);letter-spacing:.12em}.range{width:100%;accent-color:var(--cyan);cursor:pointer}.field{margin:18px 0}.field label{display:flex;justify-content:space-between;font:10px var(--mono);letter-spacing:.12em;color:#b2bec3;margin-bottom:10px}.track{height:5px;background:#303b42;margin-top:10px}.track span{display:block;height:100%;background:var(--cyan);width:50%;transition:width .15s}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:17px}.btn{border:1px solid #40515a;background:#19232a;color:var(--text);padding:11px 12px;font:10px var(--mono);cursor:pointer;transition:.18s}.btn:hover{border-color:var(--cyan);color:var(--cyan)}.btn.primary{background:#315f59;border-color:#69b8a9;color:#f1ffff}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:9px;margin-top:22px}.actions .btn{flex:1}.hint{font-size:10px;color:var(--muted);margin:14px 0 0}
+.side{display:grid;gap:14px;align-content:start}.side .card{padding:18px}.authbtn{width:100%;margin-top:13px}.statrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #27343b;font:10px var(--mono)}.statrow span{color:var(--muted)}.statrow b{font-weight:500;color:var(--green);text-align:right}.notice{min-height:38px;margin-top:16px;padding:11px 12px;background:#0a1116;border-left:2px solid var(--gold);color:#b6c2c6;font-size:11px;overflow-wrap:anywhere}.notice.good{border-color:var(--green);color:#b8ddc7}.notice.error{border-color:var(--red);color:#efb4ae}.footer{border-top:1px solid var(--line);padding:23px 0 35px;display:flex;justify-content:space-between;gap:12px;color:#75858d;font:9px var(--mono);letter-spacing:.1em}
+@media(max-width:760px){.hero{display:block}.status{margin-top:20px}.grid{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}}@media(max-width:520px){main{padding:40px 0}.side{grid-template-columns:1fr}.card{padding:17px}.presets{gap:5px}.btn{padding:10px 6px}.angle{font-size:46px}.footer{display:block;line-height:2.2}}
+</style></head>
+<body>
+<header class="wrap"><a class="brand" href="./">THE <span>UNDERWORLD</span> ARCHIVE</a><a class="link" href="servo-controller.html">PROJECT NOTES ↗</a></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">REMOTE HARDWARE / DEVICE: SMART-ROOM-ESP32</div><h1>SERVO <span>CONTROL.</span></h1><p>Set a target angle and travel speed. The command is saved to Supabase; your ESP32 reads it and moves the servo on GPIO 18.</p></div><div class="status"><small>CONNECTION</small><strong id="connection">CHECKING SESSION…</strong></div></section>
+<section class="grid">
+<article class="card"><h2>POSITION COMMAND</h2>
+<div class="readout"><div><div class="target">TARGET ANGLE</div><div class="angle"><span id="angleValue">90</span><small> DEG</small></div></div><div style="text-align:right"><div class="target">SPEED</div><div style="font-size:24px;font-weight:700" id="speedValue">50%</div></div></div>
+<div class="field"><label for="angle"><span>ANGLE RANGE</span><span>0° — 180°</span></label><input class="range" id="angle" type="range" min="0" max="180" value="90"><div class="track"><span id="angleTrack"></span></div></div>
+<div class="presets"><button class="btn" data-angle="0">0°</button><button class="btn" data-angle="45">45°</button><button class="btn" data-angle="90">90°</button><button class="btn" data-angle="135">135°</button><button class="btn" data-angle="180">180°</button></div>
+<div class="field"><label for="speed"><span>TRAVEL SPEED</span><span>1 = SLOW / 100 = FAST</span></label><input class="range" id="speed" type="range" min="1" max="100" value="50"></div>
+<div class="actions"><button class="btn primary" id="move">SEND COMMAND ↗</button><button class="btn" id="center">CENTER 90°</button></div>
+<p class="hint">The angle slider only previews the target. Press SEND COMMAND to transmit it to your ESP32.</p>
+<div class="notice" id="notice" role="status" aria-live="polite">Sign in with Google to connect this controller to your device.</div>
+</article>
+<aside class="side">
+<article class="card"><h2>DEVICE STATUS</h2><div class="statrow"><span>Supabase</span><b id="db">WAITING</b></div><div class="statrow"><span>Device ID</span><b>smart-room-esp32</b></div><div class="statrow"><span>Last saved angle</span><b id="savedAngle">—</b></div><div class="statrow"><span>Last saved speed</span><b id="savedSpeed">—</b></div><div class="statrow"><span>Firmware poll</span><b>~1 SECOND</b></div></article>
+<article class="card"><h2>ACCOUNT ACCESS</h2><p style="font-size:11px;color:var(--muted);margin:0">Sign in with the Google account authorized by your Supabase project.</p><button class="btn primary authbtn" id="signIn">CONTINUE WITH GOOGLE</button><button class="btn authbtn" id="signOut" hidden>SIGN OUT</button><div class="hint" id="account">Not signed in.</div></article>
+</aside></section>
+</main>
+<footer class="wrap footer"><span>UNDERWORLD ARCHIVE / SERVO NODE</span><span>ESP32 · SUPABASE · GPIO 18</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://uevkcrmfublmuqukscve.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_LGvIFyvugwlXWUJy36NHMg_Dj7o9m6U";
+const DEVICE_ID="smart-room-esp32";
+const $=id=>document.getElementById(id);
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let session=null, pollTimer=null;
+function notice(message,type=""){ $("notice").textContent=message; $("notice").className="notice "+type; }
+function preview(){const a=Number($("angle").value),s=Number($("speed").value);$("angleValue").textContent=a;$("speedValue").textContent=s+"%";$("angleTrack").style.width=(a/180*100)+"%";}
+function authUi(){ $("signIn").hidden=!!session;$("signOut").hidden=!session;$("account").textContent=session?"Signed in: "+(session.user.email||"Google account"):"Not signed in."; $("connection").textContent=session?"AUTHENTICATED":"SIGN IN REQUIRED";$("db").textContent=session?"CONNECTED":"LOCKED";}
+async function loadCommand(){if(!session)return;const {data,error}=await client.from("smart_room_commands").select("servo_angle,servo_speed,updated_at").eq("device_id",DEVICE_ID).maybeSingle();if(error){$("db").textContent="READ BLOCKED";notice("Could not read device command: "+error.message,"error");return;}if(data){$("savedAngle").textContent=data.servo_angle+"°";$("savedSpeed").textContent=data.servo_speed+"%";$("angle").value=data.servo_angle;$("speed").value=data.servo_speed;preview();} }
+async function sendCommand(){if(!session){notice("Sign in with your authorized Google account first.","error");return;}const angle=Number($("angle").value),speed=Number($("speed").value);$("move").disabled=true;notice("Sending target to Supabase…");try{const {data,error}=await client.from("smart_room_commands").update({servo_angle:angle,servo_speed:speed,updated_at:new Date().toISOString()}).eq("device_id",DEVICE_ID).select("servo_angle,servo_speed").maybeSingle();if(error)throw error;if(!data){throw new Error("No row was updated. Check the owner UPDATE policy and device_id row.");}$("savedAngle").textContent=data.servo_angle+"°";$("savedSpeed").textContent=data.servo_speed+"%";notice("Command sent. ESP32 should read it on its next poll and move toward "+angle+"°.","good");}catch(e){notice("Command failed: "+e.message+" — check that this Google account is allowed by the Supabase room-owner policy.","error");}finally{$("move").disabled=false;}}
+$("angle").addEventListener("input",preview);$("speed").addEventListener("input",preview);
+document.querySelectorAll("[data-angle]").forEach(b=>b.addEventListener("click",()=>{$("angle").value=b.dataset.angle;preview();}));
+$("move").addEventListener("click",sendCommand);
+$("center").addEventListener("click",()=>{$("angle").value=90;preview();sendCommand();});
+$("signIn").addEventListener("click",async()=>{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname}});if(error)notice("Google sign-in error: "+error.message,"error");});
+$("signOut").addEventListener("click",async()=>{await client.auth.signOut();});
+client.auth.getSession().then(({data,error})=>{if(error){notice(error.message,"error");return;}session=data.session;authUi();if(session){loadCommand();pollTimer=setInterval(loadCommand,5000);}});
+client.auth.onAuthStateChange((_event,newSession)=>{session=newSession;authUi();if(session){loadCommand();if(!pollTimer)pollTimer=setInterval(loadCommand,5000);}else{clearInterval(pollTimer);pollTimer=null;$("db").textContent="LOCKED";}});
+preview();
+</script></body></html>
