@@ -14,7 +14,7 @@
 
   IMPORTANT: Do not power the servo from the ESP32 3V3 pin.
   Enter your Wi-Fi details below. The Supabase publishable/anon key
-  is designed for client use; RLS must allow anon SELECT on commands.
+  is the legacy anon JWT; RLS must allow anon SELECT on commands.
 */
 
 #include <WiFi.h>
@@ -26,7 +26,7 @@ const char* WIFI_SSID = "YOUR_WIFI_NAME";
 const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 
 const char* SUPABASE_URL = "https://uevkcrmfublmuqukscve.supabase.co";
-const char* SUPABASE_KEY = "sb_publishable_LGvIFyvugwlXWUJy36NHMg_Dj7o9m6U";
+const char* SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVldmtjcm1mdWJsbXVxdWtzY3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyODc2MzIsImV4cCI6MjExMDg2MzYzMn0.IsDoDbNQ_g8acnvZghIlcXD_EeXmYU55Dl8lfPBBsFg";
 const char* DEVICE_ID = "smart-room-esp32";
 
 constexpr int SERVO_PIN = 18;
